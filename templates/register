@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Registro</title>
+<link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+<main class="page-root fade-in">
+<section class="container">
+<div class="form-box fade-in">
+    <h2 class="title">Crear Cuenta</h2>
+    <p class="error">{{ error }}</p>
+    <form method="POST" action="{{ url_for('auth.register') }}">
+
+        <input 
+            type="text" 
+            name="username" 
+            placeholder="Usuario" 
+            class="input-field"
+            required
+        >
+        <input 
+            type="password" 
+            name="password" 
+            placeholder="Contraseña" 
+            class="input-field"
+            required
+        >
+        <button type="submit" class="btn-action">Registrarse</button>
+    </form>
+    <a href="{{ url_for('auth.login') }}" class="link">
+        ¿Ya tienes cuenta? Inicia sesión
+    </a>
+</div>
+</section>
+</main>
+</body>
+</html>
