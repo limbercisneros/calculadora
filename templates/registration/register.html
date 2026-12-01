@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block title %}Registro — Calculadora Premium{% endblock %}
+{% block page_class %}small{% endblock %}
+
+{% block content %}
+<div class="card fade-up auth-card">
+  <h2>Crear Cuenta</h2>
+  <form method="post" class="form standalone">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn">Registrarse</button>
+  </form>
+  <p class="auth-links">
+    ¿Ya tienes cuenta? <a href="{% url 'accounts:login' %}">Inicia sesión</a> ·
+    <a href="{% url 'calculator:index' %}">Volver a la calculadora</a>
+  </p>
+</div>
+{% endblock %}

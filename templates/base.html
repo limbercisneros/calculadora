@@ -1,0 +1,23 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}Calculadora Premium{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'calculator/css/styles.css' %}" />
+</head>
+<body>
+  <main class="page {% block page_class %}{% endblock %}">
+    {% if messages %}
+      <div class="flashes">
+        {% for message in messages %}
+          <div class="flash {{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

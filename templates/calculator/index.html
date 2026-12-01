@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Calculadora Premium{% endblock %}
+
+{% block content %}
+<div class="card calc-card fade-up">
+  <h1 class="brand">CALCULADORA</h1>
+
+  <div class="calculator" data-calculate-url="{% url 'calculator:calculate' %}">
+    {% csrf_token %}
+    <input id="display" readonly placeholder="0" aria-label="Pantalla de calculadora" />
+
+    <div class="buttons">
+      <button type="button" data-action="append" data-value="7">7</button>
+      <button type="button" data-action="append" data-value="8">8</button>
+      <button type="button" data-action="append" data-value="9">9</button>
+      <button type="button" class="op" data-action="append" data-value="/">÷</button>
+
+      <button type="button" data-action="append" data-value="4">4</button>
+      <button type="button" data-action="append" data-value="5">5</button>
+      <button type="button" data-action="append" data-value="6">6</button>
+      <button type="button" class="op" data-action="append" data-value="*">×</button>
+
+      <button type="button" data-action="append" data-value="1">1</button>
+      <button type="button" data-action="append" data-value="2">2</button>
+      <button type="button" data-action="append" data-value="3">3</button>
+      <button type="button" class="op" data-action="append" data-value="-">−</button>
+
+      <button type="button" data-action="append" data-value="0">0</button>
+      <button type="button" data-action="append" data-value=".">.</button>
+      <button type="button" data-action="clear">C</button>
+      <button type="button" data-action="backspace">⌫</button>
+
+      <button type="button" data-action="append" data-value="(">(</button>
+      <button type="button" data-action="append" data-value=")">)</button>
+      <button type="button" class="op" data-action="append" data-value="%">%</button>
+      <button type="button" class="op" data-action="append" data-value="+">+</button>
+
+      <button type="button" class="equal" data-action="calculate">=</button>
+    </div>
+  </div>
+
+  <div class="auth-area">
+    {% if not user.is_authenticated %}
+      <div class="forms">
+        <form class="form login" action="{% url 'accounts:login' %}" method="post">
+          {% csrf_token %}
+          <h3>Iniciar sesión</h3>
+          {{ login_form.as_p }}
+          <button type="submit" class="btn">Entrar</button>
+        </form>
+
+        <form class="form register" action="{% url 'accounts:register' %}" method="post">
+          {% csrf_token %}
+          <h3>Registrarse</h3>
+          {{ register_form.as_p }}
+          <button type="submit" class="btn outline">Crear cuenta</button>
+        </form>
+      </div>
+    {% else %}
+      <div class="logged">
+        <p>Conectado como <strong>{{ user.username }}</strong></p>
+        <a href="{% url 'calculator:history' %}" class="btn">Ver historial</a>
+        <form action="{% url 'accounts:logout' %}" method="post" class="inline-form">
+          {% csrf_token %}
+          <button type="submit" class="btn outline">Cerrar sesión</button>
+        </form>
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'calculator/js/script.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}Historial — Calculadora Premium{% endblock %}
+{% block page_class %}small{% endblock %}
+
+{% block content %}
+<div class="card fade-up">
+  <div class="history-header">
+    <h2>Historial — {{ user.username }}</h2>
+    {% if history_items %}
+      <form action="{% url 'calculator:history_clear' %}" method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn outline">Limpiar historial</button>
+      </form>
+    {% endif %}
+  </div>
+
+  <div class="history-list">
+    {% for item in history_items %}
+      <div class="hist-item">
+        <div class="left">{{ item.created_at|date:"Y-m-d H:i:s" }}</div>
+        <div class="middle">{{ item.expression }}</div>
+        <div class="right">= {{ item.result }}</div>
+      </div>
+    {% empty %}
+      <p class="muted-text">No hay operaciones todavía.</p>
+    {% endfor %}
+  </div>
+
+  {% if is_paginated %}
+    <nav class="pagination" aria-label="Paginación de historial">
+      {% if page_obj.has_previous %}
+        <a class="btn outline" href="?page={{ page_obj.previous_page_number }}">Anterior</a>
+      {% endif %}
+      <span class="muted-text">Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}</span>
+      {% if page_obj.has_next %}
+        <a class="btn outline" href="?page={{ page_obj.next_page_number }}">Siguiente</a>
+      {% endif %}
+    </nav>
+  {% endif %}
+
+  <a href="{% url 'calculator:index' %}" class="btn">Volver</a>
+</div>
+{% endblock %}
